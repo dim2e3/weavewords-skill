@@ -1,66 +1,95 @@
-# Tuteur IA Weavewords
+# Tuteur de langues IA WeaveWords
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Українською](README.uk.md) · [По-русски](README.ru.md)
+[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Українською](README.uk.md) · [По-русски](README.ru.md)
 
-Transformez Claude Code en tuteur de langues personnel en 5 minutes environ. Aucune compétence en programmation n'est nécessaire.
+Un plugin qui transforme Claude Code (ou Gemini CLI) en tuteur de langues personnel en 5 minutes environ. Pas besoin de savoir coder.
 
 Le tuteur :
-- suit un plan de cours adapté à votre niveau ;
-- propose **les mêmes leçons en 8 sections que l'app Weavewords** (découverte, collocations, formation des mots, détective d'erreurs, expression orale…) ;
+- suit un plan de cours adapté à ton niveau ;
+- donne **les mêmes leçons en 8 parties que l'app WeaveWords** (découverte, collocations, formation des mots, détective d'erreurs, expression orale…) ;
 - corrige chaque réponse ;
-- se souvient de vos erreurs ;
-- synchronise votre compte **Weavewords**. Les nouveaux mots vont dans votre dictionnaire, les quiz et les leçons dans le chat mettent à jour votre planning de révision espacée, et vos XP et votre série s'affichent dans l'app.
+- retient tes erreurs ;
+- garde ton compte **WeaveWords** synchronisé. Les nouveaux mots vont dans ton dictionnaire, les quiz et les leçons du chat mettent à jour ton planning de répétition espacée, et les XP et ta série apparaissent dans l'app (web, iPhone, Android).
 
-Fonctionne pour l'anglais, l'allemand, l'espagnol, le français, le polonais, le russe et l'ukrainien.
+Pour l'anglais, l'allemand, l'espagnol, le français, l'italien, le portugais, le néerlandais, le polonais, le russe et l'ukrainien.
 
-## Démarrage rapide
+## Démarrage rapide : Claude Code
 
-1. Installez [Claude Code](https://claude.com/claude-code).
-2. Clonez le tuteur et lancez Claude :
+1. Installe [Claude Code](https://claude.com/claude-code).
+2. Crée un dossier pour tes études et lance Claude dedans :
    ```bash
-   git clone https://github.com/dim2e3/weavewords-skill.git
-   cd weavewords-skill
+   mkdir my-language && cd my-language
    claude
    ```
-   Approuvez le serveur MCP `weavewords` quand on vous le demande.
-3. Connectez votre compte : lancez `/mcp`, choisissez **weavewords**, puis **Authenticate**. La page Weavewords s'ouvre : connectez-vous (ou créez un compte) et cliquez sur **Allow**.
-4. Lancez `/setup`, puis `/plan-lessons`, puis `/lesson`.
+3. Installe le plugin :
+   ```
+   /plugin install weavewords --marketplace dim2e3/weavewords-skill
+   ```
+   Sur les anciennes versions de Claude Code : `/plugin marketplace add dim2e3/weavewords-skill`, puis `/plugin install weavewords@weavewords`.
+4. Connecte ton compte : lance `/mcp`, choisis **weavewords**, puis **Authenticate**. La page WeaveWords s'ouvre : connecte-toi (ou crée un compte) et clique sur **Allow**.
+5. Lance `/weavewords:setup`, puis `/weavewords:plan-lessons`, puis `/weavewords:lesson`.
 
-Les leçons fonctionnent aussi sans connexion. Enregistrer des mots, faire des révisions dans le chat et enregistrer des leçons dans votre compte nécessitent **Weavewords Pro**.
+Ton profil, ton plan, tes leçons et ta progression sont enregistrés dans ce dossier.
 
-## Commandes
+## Démarrage rapide : Gemini CLI
 
-| Commande | Ce qu'elle fait |
+```bash
+gemini extensions install https://github.com/dim2e3/weavewords-skill
+```
+
+Lance `gemini` dans ton dossier d'études, connecte-toi avec `/mcp auth weavewords`, puis demande : « configure mon tuteur de langues ».
+
+## Gratuit et Pro
+
+Les leçons et les exercices fonctionnent sans compte. Avec un compte WeaveWords gratuit, le tuteur peut aussi t'interroger sur tes mots à réviser et **enregistrer 10 révisions et 5 mots par jour**. Avec Pro, il n'y a pas de limite quotidienne, et les leçons sont enregistrées dans ton compte pour les finir ou les refaire plus tard.
+
+## Skills
+
+Dans Claude Code, ce sont des `/weavewords:<nom>`, par exemple `/weavewords:lesson 3`.
+
+| Skill | Ce qu'il fait |
 |---|---|
-| `/setup` | Langue, niveau, objectif ; vérifie la connexion |
-| `/plan-lessons` | Plan de cours pour votre niveau |
-| `/lesson [n\|sujet] [minutes]` | Leçon complète en 8 sections autour de vos mots à réviser |
-| `/save-words` | Enregistrer des mots dans votre dictionnaire Weavewords |
-| `/review` | Les révisions du jour, dans le chat |
-| `/quiz` | QCM sur vos mots à réviser |
-| `/discover`, `/collocations`, `/word-forms`, `/error-detective` | Exercices courts (une section de leçon chacun) |
-| `/speak [sujet]` | Expression orale accompagnée (texte ou voix) |
-| `/story [sujet]` | Lecture graduée construite avec vos mots |
-| `/write` | Écriture avec corrections |
-| `/mine-words` | Trouver les mots à apprendre dans n'importe quel texte |
-| `/replay-lesson` | Refaire une leçon enregistrée dans votre compte |
-| `/daily` | Routine quotidienne de 10 à 15 minutes |
-| `/progress` | Votre progression et la suite |
+| `setup` | Langue, niveau, objectif ; vérifie la connexion |
+| `plan-lessons` | Plan de cours pour ton niveau |
+| `lesson [n\|sujet] [minutes]` | Leçon complète en 8 parties autour de tes mots à réviser |
+| `save-words` | Enregistre des mots dans ton dictionnaire WeaveWords |
+| `review` | Les révisions du jour, dans le chat |
+| `quiz` | QCM sur tes mots à réviser |
+| `discover`, `collocations`, `word-forms`, `error-detective` | Exercices courts (une partie de leçon chacun) |
+| `speak [sujet]` | Expression orale guidée (texte ou voix) |
+| `story [sujet]` | Lecture à ton niveau, construite avec tes mots |
+| `write` | Écriture avec corrections |
+| `mine-words` | Trouve les mots utiles dans n'importe quel texte |
+| `replay-lesson` | Refait une leçon enregistrée dans ton compte |
+| `daily` | Routine quotidienne de 10 à 15 minutes |
+| `progress` | Ta progression et la prochaine étape |
 
-Les demandes en langage courant fonctionnent aussi : *« on étudie »*, *« interroge-moi »*, *« refais la leçon 3 »*.
+Les demandes simples marchent aussi : *« on étudie »*, *« interroge-moi »*, *« refais la leçon 3 »*.
 
 ## Autres apps d'IA
 
-Le serveur MCP de Weavewords est `https://api.weavewords.org/mcp` (connexion OAuth). Les skills sont des commandes Claude Code, mais les outils fonctionnent partout :
+Le serveur MCP WeaveWords est `https://api.weavewords.org/mcp` (connexion OAuth). Les outils marchent dans toute app qui prend en charge les serveurs MCP distants :
 
-- **Claude.ai / Claude Desktop :** Paramètres → Connecteurs → *Ajouter un connecteur personnalisé*, puis collez l'URL.
-- **ChatGPT :** Paramètres → Apps et connecteurs → Avancé → *Mode développeur*, puis créez un connecteur avec l'URL (disponibilité selon l'abonnement).
+- **Claude.ai / Claude Desktop :** Paramètres → Connecteurs → *Ajouter un connecteur personnalisé*, puis colle l'URL.
+- **ChatGPT :** Paramètres → Apps et connecteurs → Avancé → *Mode développeur*, puis crée un connecteur avec l'URL (selon l'abonnement).
 - **Codex :** `codex mcp add weavewords --url https://api.weavewords.org/mcp`, puis `codex mcp login weavewords`.
-- **Cursor / VS Code :** ajoutez un serveur MCP HTTP nommé `weavewords` avec l'URL.
+- **Cursor / VS Code :** ajoute un serveur MCP HTTP nommé `weavewords` avec l'URL.
 
-Dans les apps sans skills, demandez à l'assistant de lire `CLAUDE.md` et le `.claude/skills/<nom>/SKILL.md` concerné, ou collez-les dans les instructions du projet.
+Dans les apps sans plugins, colle `method/tutor-rules.md` (et le `skills/<nom>/SKILL.md` voulu) dans les instructions du projet.
+
+## Travailler sur le plugin
+
+```bash
+git clone https://github.com/dim2e3/weavewords-skill.git
+claude --plugin-dir ./weavewords-skill     # Claude Code, depuis ton dossier d'études
+gemini extensions link ./weavewords-skill  # Gemini CLI
+claude plugin validate ./weavewords-skill```
 
 ## Confidentialité
 
-- `progress.md` et vos leçons générées restent sur votre ordinateur (ils sont dans `.gitignore`).
-- La connexion n'obtient que les autorisations que vous approuvez. Déconnectez-la à tout moment dans Weavewords → Paramètres → **Apps d’IA**.
+- Ton profil, ton plan, tes leçons et `progress.md` restent dans ton dossier d'études, sur ton ordinateur.
+- La connexion n'obtient que les autorisations que tu acceptes. Tu peux la déconnecter à tout moment dans WeaveWords → Paramètres → **Apps d'IA**.
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).

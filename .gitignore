@@ -1,4 +1,7 @@
-# The learner's own log — personal, never committed.
+# The learner's own files — personal, never committed. Since v0.3.0 they live in the learner's
+# working folder, not in the plugin; these lines cover copies cloned before that.
+profile.md
 progress.md
-# Generated lessons are personal too; keep the sample plan only.
-lessons/*/*.json
+lessons/
+dist/
+!templates/profile.md

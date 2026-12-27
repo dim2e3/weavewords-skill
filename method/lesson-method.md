@@ -1,6 +1,6 @@
 # Weavewords lesson method
 
-This is the method the Weavewords app uses to generate its 8-section vocabulary lessons, adapted for running a lesson live in chat. Every lesson skill (`/lesson`, `/discover`, `/collocations`, `/quiz`, `/word-forms`, `/error-detective`, `/speak`, `/replay-lesson`) follows it, so a lesson made here can be saved to your Weavewords account and replayed later with `/replay-lesson`.
+This is the method the Weavewords app uses to generate its 8-section vocabulary lessons, adapted for running a lesson live in chat. Every lesson skill (lesson, discover, collocations, quiz, word-forms, error-detective, speak, replay-lesson) follows it, so a lesson made here can be saved to your Weavewords account and replayed later with replay-lesson.
 
 ## Goal
 
@@ -88,7 +88,7 @@ Keep one result per distinct target word: `{word, correct, hint_used}`. The **la
 
 - `complete_lesson` applies exactly this mapping and awards XP once per lesson: 2 × quality per word, +20 for finishing, +30 if every answer was correct.
 - Drill skills that don't save a lesson send the same qualities through `record_reviews`. They use `itemId`s from `check_words` / `get_due_words`.
-- Words that aren't in the user's dictionary yet can't be reviewed. Offer `/save-words` for them first.
+- Words that aren't in the user's dictionary yet can't be reviewed. Offer to save them first (save-words).
 
 ## Saving a lesson
 

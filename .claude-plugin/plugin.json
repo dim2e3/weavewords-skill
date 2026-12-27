@@ -1,0 +1,14 @@
+{
+  "name": "weavewords",
+  "displayName": "WeaveWords Language Tutor",
+  "version": "0.3.0",
+  "description": "A personal language tutor: course plans, structured lessons, quizzes and spaced-repetition reviews that sync with your WeaveWords account (web, iPhone, Android).",
+  "author": {
+    "name": "Dmitriy Trunov",
+    "url": "https://www.weavewords.org/"
+  },
+  "homepage": "https://www.weavewords.org/ai-tutor/",
+  "repository": "https://github.com/dim2e3/weavewords-skill",
+  "license": "MIT",
+  "keywords": ["language learning", "vocabulary", "spaced repetition", "flashcards", "tutor", "mcp"]
+}

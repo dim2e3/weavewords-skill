@@ -1,0 +1,17 @@
+{
+  "name": "weavewords",
+  "description": "The WeaveWords language tutor plugin.",
+  "owner": {
+    "name": "Dmitriy Trunov",
+    "url": "https://www.weavewords.org/"
+  },
+  "plugins": [
+    {
+      "name": "weavewords",
+      "source": "./",
+      "description": "Course plans, lessons, quizzes and spaced-repetition reviews synced with your WeaveWords account.",
+      "version": "0.3.0",
+      "category": "education"
+    }
+  ]
+}
