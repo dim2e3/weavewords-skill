@@ -1,6 +1,6 @@
 {
   "name": "weavewords",
-  "version": "0.3.0",
+  "version": "0.3.9",
   "description": "A personal language tutor: course plans, lessons, quizzes and spaced-repetition reviews synced with your WeaveWords account.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

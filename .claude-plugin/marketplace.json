@@ -10,7 +10,7 @@
       "name": "weavewords",
       "source": "./",
       "description": "Course plans, lessons, quizzes and spaced-repetition reviews synced with your WeaveWords account.",
-      "version": "0.3.0",
+      "version": "0.3.9",
       "category": "education"
     }
   ]

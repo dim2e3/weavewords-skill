@@ -1,7 +1,7 @@
 {
   "name": "weavewords",
   "displayName": "WeaveWords Language Tutor",
-  "version": "0.3.0",
+  "version": "0.3.9",
   "description": "A personal language tutor: course plans, structured lessons, quizzes and spaced-repetition reviews that sync with your WeaveWords account (web, iPhone, Android).",
   "author": {
     "name": "Dmitriy Trunov",
